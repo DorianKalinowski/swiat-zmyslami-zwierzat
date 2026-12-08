@@ -17,6 +17,7 @@
     { "source": "/delfin", "destination": "/delfin.html" },
     { "source": "/rekin", "destination": "/rekin.html" },
     { "source": "/osmiornica", "destination": "/osmiornica.html" },
+    { "source": "/kameleon", "destination": "/kameleon.html" },
     { "source": "/", "destination": "/index.html" }
   ]
 }

@@ -1,12 +1,12 @@
-# Świat zmysłami zwierząt 🐾 V1.1
+# Świat zmysłami zwierząt 🐾 V1.2
 
 > **Nowoczesna, interaktywna aplikacja edukacyjna PWA (Progressive Web App)** odkrywająca tajemnice percepcji, kognitywistyki oraz zmysłów zwierząt z perspektywy ich własnego świata (*Umwelt*).
 
-Projekt stworzony z dbałością o najwyższe standardy UX/UI, estetykę typu *Claude Opus / Editorial Dark Theme*, responsywność (*Mobile-First*) oraz pełną funkcjonalność offline bez konieczności instalowania ze sklepów z aplikacjami.
+Projekt stworzony z dbałością o najwyższe standardy UX/UI, estetykę typu *Claude Opus / Editorial Dark Theme*, responsywność (*Mobile-First*), opcjonalny **motyw świąteczny** (pruszący śnieg i lampki GPU) oraz pełną funkcjonalność offline bez konieczności instalowania ze sklepów z aplikacjami.
 
 **Autor i Twórca:** Dorian Kalinowski  
 **Licencja:** Wszelkie prawa zastrzeżone © 2026  
-**Wersja:** V1.1 (15 aktywnych zwierząt, 10-poziomowe unikalne mini-gry dla każdego gatunku — łącznie 150 poziomów!)
+**Wersja:** V1.2 (16 aktywnych zwierząt w katalogu — w tym **Kameleon lamparci jako podgląd nowej architektury V2 Preview** + motyw świąteczny do wyboru!)
 
 ---
 

@@ -3,7 +3,7 @@
    Author: Dorian Kalinowski
    ============================================================ */
 
-const CACHE_NAME = 'swiat-zmyslami-zwierzat-v16';
+const CACHE_NAME = 'swiat-zmyslami-zwierzat-v18';
 
 // Core assets to pre-cache (both clean URLs and .html paths for 100% compatibility)
 const ASSETS_TO_CACHE = [
@@ -39,10 +39,15 @@ const ASSETS_TO_CACHE = [
   '/rekin.html',
   '/osmiornica',
   '/osmiornica.html',
+  '/kameleon',
+  '/kameleon.html',
   '/css/style.css',
+  '/css/v2-chameleon.css',
   '/js/translations.js',
+  '/js/chameleon-i18n.js',
   '/js/i18n.js',
   '/js/app.js',
+  '/js/chameleon-v2.js',
   '/js/dog-simulators.js',
   '/js/cat-simulators.js',
   '/js/boar-simulators.js',

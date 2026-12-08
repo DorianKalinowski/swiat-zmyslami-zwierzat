@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kameleon lamparci V2 Preview — Świat Zmysłami Zwierząt</title>
+  <meta name="description" content="Flagowa strona V2 Preview: Kameleon lamparci (Furcifer pardalis). Interaktywny symulator oczu 360° i UV-A, mikroskop nanokryształów guaniny, balistyka języka 260 G, rentgen UV oraz 10-poziomowa gra Canopy Strike.">
+  <meta name="author" content="Dorian Kalinowski">
+
+  <!-- PWA & Theme -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#060A0F">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦎</text></svg>">
+
+  <!-- Fonts & Stylesheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/v2-chameleon.css">
+</head>
+<body class="v2-page" data-mood="calm">
+  <!-- Mobile Overlay -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <!-- Navigation Bar (Integrated with Catalog + V1.2 Global App + PL/USA) -->
+  <nav class="nav" role="navigation" aria-label="Nawigacja główna">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <div class="brand-icon-wrapper">🐾</div>
+        <span>Świat zmysłami zwierząt <span class="nav-version-tag">V1.2</span></span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Otwórz menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Strona główna</a>
+        <button class="nav-link animal-catalog-trigger" id="triggerAnimalModal">🐾 Katalog (16)</button>
+
+        <!-- Dropdown: Wybierz zwierzę (16) -->
+        <div class="nav-dropdown" id="navAnimalsDropdown">
+          <button class="nav-link nav-dropdown-btn" id="navDropdownBtn" aria-expanded="false" style="cursor: pointer;">
+            <span>🦎 Kameleon</span>
+            <span class="dropdown-chevron">▾</span>
+          </button>
+          <div class="nav-dropdown-menu" id="navDropdownMenu">
+            <a href="pies.html" class="nav-dropdown-item"><span class="item-emoji">🐕</span> Pies domowy</a>
+            <a href="kot.html" class="nav-dropdown-item"><span class="item-emoji">🐈</span> Kot domowy</a>
+            <a href="dzik.html" class="nav-dropdown-item"><span class="item-emoji">🐗</span> Dzik euroazjatycki</a>
+            <a href="wilk.html" class="nav-dropdown-item"><span class="item-emoji">🐺</span> Wilk szary</a>
+            <a href="nietoperz.html" class="nav-dropdown-item"><span class="item-emoji">🦇</span> Nietoperz</a>
+            <a href="zmija.html" class="nav-dropdown-item"><span class="item-emoji">🐍</span> Żmija zygzakowata</a>
+            <a href="sowa.html" class="nav-dropdown-item"><span class="item-emoji">🦉</span> Sowa (Płomykówka)</a>
+            <a href="niedzwiedz.html" class="nav-dropdown-item"><span class="item-emoji">🐻</span> Niedźwiedź brunatny</a>
+            <a href="pszczola.html" class="nav-dropdown-item"><span class="item-emoji">🐝</span> Pszczoła miodna</a>
+            <a href="lis.html" class="nav-dropdown-item"><span class="item-emoji">🦊</span> Lis rudy</a>
+            <a href="jez.html" class="nav-dropdown-item"><span class="item-emoji">🦔</span> Jeż zachodni</a>
+            <a href="orzel.html" class="nav-dropdown-item"><span class="item-emoji">🦅</span> Orzeł przedni</a>
+            <a href="delfin.html" class="nav-dropdown-item"><span class="item-emoji">🐬</span> Delfin butlonosy</a>
+            <a href="rekin.html" class="nav-dropdown-item"><span class="item-emoji">🦈</span> Żarłacz błękitny</a>
+            <a href="osmiornica.html" class="nav-dropdown-item"><span class="item-emoji">🐙</span> Ośmiornica zwyczajna</a>
+            <a href="kameleon.html" class="nav-dropdown-item active"><span class="item-emoji">🦎</span> Kameleon lamparci <span style="margin-left:auto;font-size:0.65rem;padding:2px 6px;border-radius:999px;background:rgba(16,185,129,0.22);color:#6EE7B7;font-weight:800;">V2</span></a>
+          </div>
+        </div>
+
+        <!-- Creator Chip (Dorian Kalinowski) -->
+        <div class="creator-chip" id="authorChip" title="Dowiedz się więcej o autorze">
+          <img src="img/dorian-kalinowski.png" alt="Dorian Kalinowski" class="creator-avatar">
+          <div class="creator-text">
+            <span class="creator-name">Dorian Kalinowski</span>
+            <span class="creator-role">Twórca aplikacji</span>
+          </div>
+        </div>
+
+        <!-- Language Switcher (PL / USA) -->
+        <div class="lang-switch" id="langSwitch" role="group" aria-label="Wybór języka / Language selection">
+          <button type="button" class="lang-btn active" data-lang="pl" title="Polski" aria-label="Język polski">
+            <span class="lang-flag">🇵🇱</span>
+            <span class="lang-code">PL</span>
+          </button>
+          <button type="button" class="lang-btn" data-lang="en" title="American English" aria-label="American English">
+            <span class="lang-flag">🇺🇸</span>
+            <span class="lang-code">USA</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO V2: ŻYWY MOTYW FOTONICZNY + INTERAKTYWNY KAMELEON SVG
+       ============================================================ -->
+  <header class="v2-hero" id="top">
+    <div class="container">
+      <div class="v2-hero-grid">
+        <div>
+          <div class="v2-preview-badge">
+            <span class="v2-preview-dot"></span>
+            <span>Wersja V2 Preview • Laboratorium Percepcji Nowej Generacji</span>
+          </div>
+
+          <div class="breadcrumb" style="margin-bottom: 12px;">
+            <a href="index.html">Główna</a>
+            <span>›</span>
+            <span>Gady (Chamaeleonidae)</span>
+            <span>›</span>
+            <span style="color: var(--v2-accent-text);">Kameleon lamparci</span>
+          </div>
+
+          <h1>
+            Kameleon: <span class="v2-gradient-word">Żywy Pryzmat i Balistyka</span>
+          </h1>
+          <p class="v2-latin-meta">Furcifer pardalis • Kameleon lamparci z Madagaskaru • V2 Bio-Lab</p>
+          <p class="v2-hero-desc">
+            Jego oczy skanują świat w <strong>360° niezależnie od siebie</strong>, widzą ultrafiolet UV-A, a w ułamku sekundy zbiegają się w celownik teleobiektywowy. Skóra przestrajająca nanokryształy guaniny działa jak żywy wyświetlacz fotoniczny, a język przyspiesza szybciej niż odrzutowiec.
+          </p>
+
+          <!-- Living Chromatic Mood Bar -->
+          <div class="v2-mood-panel">
+            <div class="v2-mood-label">
+              <span>🎨 Żywy motyw biologiczny strony (Sygnał nanokryształów):</span>
+              <span class="v2-mood-status-pill" id="v2MoodStatusText">Spokój w koronie drzew</span>
+            </div>
+            <div class="v2-mood-buttons">
+              <button type="button" class="v2-mood-btn active" data-v2-mood="calm">🌿 Spokój</button>
+              <button type="button" class="v2-mood-btn" data-v2-mood="thermo">☀️ Chłód / Wygrzewanie</button>
+              <button type="button" class="v2-mood-btn" data-v2-mood="rival">🔥 Obrona przed rywalem</button>
+              <button type="button" class="v2-mood-btn" data-v2-mood="courtship">💎 Sygnał godowy UV</button>
+              <button type="button" class="v2-mood-btn" data-v2-mood="sleep">🌙 Nocny sen</button>
+            </div>
+          </div>
+
+          <!-- 4 Bento Bio-Metrics -->
+          <div class="v2-bento-stats">
+            <div class="v2-bento-stat">
+              <span class="v2-bento-val">360°</span>
+              <span class="v2-bento-lbl">Niezależny obrót obu oczu wieżyczkowych</span>
+            </div>
+            <div class="v2-bento-stat">
+              <span class="v2-bento-val">260 G</span>
+              <span class="v2-bento-lbl">Szczytowe przyspieszenie języka (małe gatunki)</span>
+            </div>
+            <div class="v2-bento-stat">
+              <span class="v2-bento-val">UV-A</span>
+              <span class="v2-bento-lbl">Widzenie tetrachromatyczne (350–700 nm)</span>
+            </div>
+            <div class="v2-bento-stat">
+              <span class="v2-bento-val">~20 s</span>
+              <span class="v2-bento-lbl">Przestrojenie kryształów guaniny w skórze</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Living Chameleon SVG Showcase -->
+        <div class="v2-hero-stage" id="v2HeroStage">
+          <div class="v2-stage-topbar">
+            <span class="v2-stage-chip">👁️ Oko śledzi kursor • Kliknij muchę lub użyj przycisku</span>
+            <span class="v2-stage-chip">S-Irydofory: <strong id="v2HeroCrystalLabel">154 nm (Zieleń)</strong></span>
+          </div>
+
+          <div class="v2-hero-svg-wrap" id="v2HeroSvgWrap">
+            <svg id="v2HeroChameleonSvg" viewBox="0 0 520 370" role="img" aria-label="Interaktywny kameleon lamparci z okiem śledzącym kursor i wysuwanym językiem">
+              <defs>
+                <radialGradient id="v2BgGlow" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="rgba(16,185,129,0.22)"/>
+                  <stop offset="100%" stop-color="rgba(5,9,14,0)"/>
+                </radialGradient>
+                <linearGradient id="v2BranchGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#362418"/>
+                  <stop offset="45%" stop-color="#5C4033"/>
+                  <stop offset="100%" stop-color="#2B1B12"/>
+                </linearGradient>
+                <linearGradient id="v2BellyShade" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.22)"/>
+                  <stop offset="55%" stop-color="rgba(0,0,0,0)"/>
+                  <stop offset="100%" stop-color="rgba(0,0,0,0.34)"/>
+                </linearGradient>
+                <pattern id="v2ScalePattern" width="12" height="12" patternUnits="userSpaceOnUse">
+                  <circle cx="6" cy="6" r="4.2" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="0.9"/>
+                </pattern>
+                <clipPath id="v2HeroBodyClip">
+                  <path d="M138,188 C136,134 188,100 258,103 C306,105 344,126 356,158 C346,198 296,216 232,213 C182,211 150,202 138,188 Z"/>
+                </clipPath>
+              </defs>
+
+              <circle cx="250" cy="180" r="165" fill="url(#v2BgGlow)"/>
+
+              <!-- Layered Tropical Leaves & Vines -->
+              <g opacity="0.88">
+                <path d="M52,272 C24,225 42,166 102,150 C90,206 74,244 52,272 Z" fill="rgba(16,185,129,0.2)" stroke="rgba(110,231,183,0.32)" stroke-width="1.4"/>
+                <path d="M54,270 Q75,212 100,154" fill="none" stroke="rgba(167,243,208,0.35)" stroke-width="1.3"/>
+                <path d="M402,124 C426,76 476,68 502,102 C464,116 436,125 402,124 Z" fill="rgba(132,204,22,0.18)" stroke="rgba(163,230,53,0.32)" stroke-width="1.4"/>
+                <path d="M404,123 Q452,98 498,101" fill="none" stroke="rgba(217,249,157,0.35)" stroke-width="1.2"/>
+                <path d="M422,248 C446,274 446,314 416,328 C406,298 410,270 422,248 Z" fill="rgba(16,185,129,0.16)" stroke="rgba(110,231,183,0.28)" stroke-width="1.2"/>
+              </g>
+
+              <!-- Woody Mossy Branch -->
+              <path d="M18,284 Q165,248 312,258 T502,238" fill="none" stroke="url(#v2BranchGrad)" stroke-width="24" stroke-linecap="round"/>
+              <path d="M22,276 Q165,241 312,251 T498,231" fill="none" stroke="rgba(255,255,255,0.13)" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M84,264 Q145,255 204,256 M262,258 Q330,254 388,246" fill="none" stroke="rgba(0,0,0,0.28)" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="145" cy="252" rx="16" ry="4" fill="rgba(16,185,129,0.38)"/>
+              <ellipse cx="358" cy="246" rx="22" ry="4.5" fill="rgba(132,204,22,0.32)"/>
+
+              <!-- Rear-side Limbs (Darker depth) -->
+              <path d="M182,196 L194,234 L182,253" fill="none" stroke="var(--v2-skin-secondary)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+              <path d="M316,186 L328,228 L318,248" fill="none" stroke="var(--v2-skin-secondary)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+
+              <!-- Smoothly Tapering Spiral Prehensile Tail -->
+              <path d="M148,186 C100,194 64,232 76,274 C88,312 136,310 146,280 C154,254 132,238 112,246 C96,252 96,272 112,277 C124,280 130,268 122,262"
+                    fill="none" stroke="var(--v2-skin-secondary)" stroke-width="21" stroke-linecap="round"/>
+              <path d="M148,186 C100,194 64,232 76,274 C88,312 136,310 146,280 C154,254 132,238 112,246 C96,252 96,272 112,277"
+                    fill="none" stroke="var(--v2-skin-primary)" stroke-width="13" stroke-linecap="round"/>
+              <path d="M148,186 C100,194 64,232 76,274 C88,312 136,310 146,280 C154,254 132,238 112,246"
+                    fill="none" stroke="var(--v2-skin-stripe)" stroke-width="5.5" stroke-dasharray="7 12" stroke-linecap="round" opacity="0.82"/>
+
+              <!-- Main Arched Panther Chameleon Body -->
+              <path class="v2-pigment-primary" d="M138,188 C136,134 188,100 258,103 C306,105 344,126 356,158 C346,198 296,216 232,213 C182,211 150,202 138,188 Z" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
+
+              <!-- Clipped Stripes, Scale Texture & 3D Shading -->
+              <g clip-path="url(#v2HeroBodyClip)">
+                <path class="v2-pigment-stripe" opacity="0.82" d="M168,100 C186,138 186,178 170,218 L190,218 C206,178 206,138 188,100 Z"/>
+                <path class="v2-pigment-stripe" opacity="0.88" d="M210,98 C228,138 228,182 214,220 L236,220 C250,182 250,138 232,98 Z"/>
+                <path class="v2-pigment-stripe" opacity="0.90" d="M254,98 C272,138 272,182 258,220 L282,220 C294,182 294,138 276,98 Z"/>
+                <path class="v2-pigment-stripe" opacity="0.84" d="M300,104 C318,140 318,180 304,218 L326,218 C338,180 338,140 320,104 Z"/>
+                <!-- Characteristic Panther Lateral White/Cream Bar -->
+                <path d="M142,168 Q242,146 352,166 Q242,162 142,175 Z" fill="rgba(248,250,252,0.52)"/>
+                <!-- Belly & Ventral Scales -->
+                <path class="v2-pigment-belly" opacity="0.58" d="M146,190 C196,204 275,208 344,184 L352,220 L140,220 Z"/>
+                <!-- Subtle Hex Scale Mesh + Volumetric Shading -->
+                <rect x="130" y="96" width="240" height="128" fill="url(#v2ScalePattern)"/>
+                <rect x="130" y="96" width="240" height="128" fill="url(#v2BellyShade)"/>
+              </g>
+
+              <!-- Serrated Dorsal Crest Spines -->
+              <path class="v2-pigment-crest" d="M146,162 L152,148 L161,154 L168,137 L177,143 L186,125 L196,132 L206,115 L217,122 L228,107 L239,114 L250,101 L262,108 L274,99 L286,107 L298,102 L310,111 L322,108 L334,119 L345,118 L352,132 C315,114 252,106 184,132 Z"/>
+
+              <!-- Front & Hind Articulated Legs with Zygodactyl Pincer Claws -->
+              <g>
+                <!-- Hind Leg -->
+                <path d="M168,194 Q152,216 152,238 L166,256" fill="none" stroke="var(--v2-skin-secondary)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M168,194 Q152,216 152,238 L166,256" fill="none" stroke="var(--v2-skin-primary)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M153,261 Q165,249 178,260 M158,255 L151,266 M174,254 L181,265" fill="none" stroke="var(--v2-skin-crest)" stroke-width="4.5" stroke-linecap="round"/>
+
+                <!-- Front Leg -->
+                <path d="M298,186 Q312,214 292,238 L298,254" fill="none" stroke="var(--v2-skin-secondary)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M298,186 Q312,214 292,238 L298,254" fill="none" stroke="var(--v2-skin-primary)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M285,259 Q298,246 312,258 M289,254 L283,265 M308,252 L315,263" fill="none" stroke="var(--v2-skin-crest)" stroke-width="4.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- Sculpted Head, Casque, Brow Ridge & Gular Chin Crest -->
+              <path class="v2-pigment-primary" d="M328,128 C340,94 366,74 388,82 C398,86 406,104 422,120 C432,129 440,139 441,148 C441,160 426,174 402,179 C376,184 352,182 332,162 Z" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+              <path class="v2-pigment-crest" d="M362,88 C372,74 384,74 392,86 C400,98 412,110 423,121 L398,118 L374,104 Z"/>
+              <!-- Gular Throat Spines -->
+              <path class="v2-pigment-crest" d="M360,176 L366,184 L372,178 L378,185 L385,179 L391,184 L398,177 Z"/>
+              <!-- Cheek Accent & Nostril & Jaw Line -->
+              <path class="v2-pigment-stripe" opacity="0.65" d="M342,148 Q358,136 368,162 Q352,166 342,148 Z"/>
+              <circle cx="426" cy="141" r="2.2" fill="#060A0F" opacity="0.7"/>
+              <path d="M372,163 Q408,162 438,149" fill="none" stroke="rgba(255,255,255,0.52)" stroke-width="2.4" stroke-linecap="round"/>
+
+              <!-- Ballistic Tongue Layer -->
+              <line id="v2HeroTonguePath" x1="422" y1="154" x2="422" y2="154" stroke="#FB7185" stroke-width="7" stroke-linecap="round" opacity="0"/>
+              <circle id="v2HeroTongueTip" cx="422" cy="154" r="9.5" fill="#F43F5E" stroke="#FDA4AF" stroke-width="2" opacity="0"/>
+              <circle id="v2HeroImpactBurst" cx="468" cy="130" r="18" fill="none" stroke="#FCD34D" stroke-width="3" opacity="0"/>
+
+              <!-- Independent Conical Turret Eye -->
+              <g id="v2HeroEyeGroup" transform="translate(382, 132)">
+                <circle r="22" class="v2-pigment-secondary" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+                <circle r="17.5" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                <circle r="14.5" class="v2-pigment-eye"/>
+                <circle r="10.5" fill="none" stroke="rgba(6,10,15,0.35)" stroke-width="1.5"/>
+                <g id="v2ChameleonEyePivot">
+                  <circle cx="0" cy="0" r="8.8" fill="#F59E0B" stroke="#FEF08A" stroke-width="1"/>
+                  <circle id="v2ChameleonPupil" cx="0" cy="0" r="4.2" fill="#05080D"/>
+                  <circle cx="-1.5" cy="-1.5" r="1.5" fill="#FFFFFF"/>
+                </g>
+              </g>
+
+              <!-- Interactive Clickable Winged Fruit Fly -->
+              <g id="v2HeroFlyGroup" class="v2-fly-btn-group" transform="translate(466, 122)" role="button" tabindex="0" aria-label="Kliknij owada, aby wystrzelić język kameleona">
+                <circle class="v2-fly-halo" r="24" fill="rgba(245, 158, 11, 0.14)" stroke="rgba(245, 158, 11, 0.55)" stroke-dasharray="4 4"/>
+                <ellipse cx="-6" cy="-7" rx="8.5" ry="4" fill="rgba(226, 232, 240, 0.78)" stroke="rgba(148,163,184,0.6)" stroke-width="0.8" transform="rotate(-28)"/>
+                <ellipse cx="6" cy="-7" rx="8.5" ry="4" fill="rgba(226, 232, 240, 0.78)" stroke="rgba(148,163,184,0.6)" stroke-width="0.8" transform="rotate(28)"/>
+                <ellipse cx="-3" cy="2" rx="6.5" ry="4" fill="#334155" stroke="#F59E0B" stroke-width="1"/>
+                <circle cx="4" cy="1.5" r="3" fill="#0F172A" stroke="#F59E0B" stroke-width="1"/>
+                <circle cx="5.8" cy="0.5" r="1.6" fill="#EF4444"/>
+                <path d="M6,-1 L10,-5 M6,-1 L11,-2" fill="none" stroke="#CBD5E1" stroke-width="0.9" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="v2-stage-footer">
+            <div class="v2-telemetry-readout" id="v2HeroTelemetry">
+              Gotowość katapulty: Kliknij krążącą muchę lub naciśnij przycisk!
+            </div>
+            <button type="button" class="v2-btn v2-btn-primary" id="v2HeroStrikeBtn" style="padding: 8px 16px; min-height: 38px; font-size: 0.84rem;">
+              🎯 Strzał językiem
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Subnavigation + V2 Explorer Telemetry Dock -->
+  <div class="sticky-subnav">
+    <div class="v2-subnav-wrap">
+      <div class="sticky-subnav-inner">
+        <a href="#historia" class="subnav-pill active">📜 Ewolucja</a>
+        <a href="#laboratorium" class="subnav-pill">🔬 Bio-Lab (4)</a>
+        <a href="#anatomia" class="subnav-pill">🦴 Rentgen & UV</a>
+        <a href="#bezpieczenstwo" class="subnav-pill">🛡️ Bezpieczeństwo</a>
+        <a href="#mity" class="subnav-pill">🃏 Mity 3D</a>
+        <a href="#gry" class="subnav-pill">🎮 Arena Gier (2)</a>
+        <a href="#quiz" class="subnav-pill">🎯 Quiz V2</a>
+      </div>
+
+      <div class="v2-telemetry-bar">
+        <div class="v2-progress-pill" title="Postęp odkrytych laboratoriów i sekcji V2">
+          <span id="v2ProgressText">Odkryto: 1 / 8</span>
+          <div class="v2-mini-track">
+            <div class="v2-mini-fill" id="v2ProgressFill"></div>
+          </div>
+        </div>
+        <button type="button" class="v2-sfx-toggle" id="v2SfxToggleBtn" aria-pressed="true">
+          🔊 SFX: WŁ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ============================================================
+         SEKCJA 1: INTERAKTYWNA EWOLUCJA, BIOGEOGRAFIA I SKALA
+         ============================================================ -->
+    <section class="section" id="historia">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline v2-overline">Oś czasu ewolucji • Ponad 220 gatunków</span>
+          <h2>Od Bursztynowych Lasów Kredy po Żywą Nanofotonikę</h2>
+          <p>Kliknij wybraną epokę lub porównaj skalę najmniejszego i największego kameleona świata.</p>
+        </div>
+
+        <div class="v2-era-tabs" role="tablist" aria-label="Epoki ewolucyjne kameleona">
+          <button type="button" class="v2-era-btn active" data-v2-era="0">
+            <span class="v2-era-age">~99 mln lat temu</span>
+            <span class="v2-era-name">Bursztyn z Mjanmy</span>
+          </button>
+          <button type="button" class="v2-era-btn" data-v2-era="1">
+            <span class="v2-era-age">~65 mln lat temu</span>
+            <span class="v2-era-name">Radiacja Madagaskaru</span>
+          </button>
+          <button type="button" class="v2-era-btn" data-v2-era="2">
+            <span class="v2-era-age">~45 mln lat temu</span>
+            <span class="v2-era-name">Oceaniczny rafting</span>
+          </button>
+          <button type="button" class="v2-era-btn" data-v2-era="3">
+            <span class="v2-era-age">Ekstrema rozmiaru</span>
+            <span class="v2-era-name">22 mm vs 68 cm</span>
+          </button>
+          <button type="button" class="v2-era-btn" data-v2-era="4">
+            <span class="v2-era-age">Współczesność</span>
+            <span class="v2-era-name">CITES & Biomimetyka</span>
+          </button>
+        </div>
+
+        <div class="v2-card v2-era-showcase">
+          <div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+              <span id="v2EraShowcaseIcon" style="font-size:2.2rem;">🪨</span>
+              <div>
+                <div id="v2EraShowcasePeriod" style="font-family:var(--font-mono);font-size:0.8rem;color:var(--v2-accent-text);font-weight:700;">Środkowa kreda • ~99 mln lat temu</div>
+                <h3 id="v2EraShowcaseTitle">Skamieniałość w bursztynie: katapulta przed chwytnością</h3>
+              </div>
+            </div>
+            <p id="v2EraShowcaseBody" style="font-size:0.98rem;line-height:1.7;color:#CBD5E1;margin-bottom:14px;">
+              W 2016 roku w birmańskim bursztynie opisano osobnika sprzed 99 milionów lat. Zwierzę posiadało już zaawansowaną kość gnykową zdolną do wyrzutu języka na krótkim dystansie, lecz jego stopy nie były jeszcze w pełni przekształcone w zrośnięte kleszcze nadrzewne — co dowodzi, że broń balistyczna poprzedziła specjalizację wspinaczkową.
+            </p>
+            <div id="v2EraShowcaseFact" style="padding:12px 14px;border-radius:12px;background:rgba(255,255,255,0.04);border-left:3px solid var(--v2-accent);font-size:0.88rem;color:var(--text);">
+              Odkrycie paleobiologiczne: Długi, elastyczny strzał językiem dał przodkom kameleonów ogromną przewagę jako drapieżnikom z zasadzki już w erze dinozaurów.
+            </div>
+          </div>
+
+          <!-- Interactive Species Scale Comparator -->
+          <div class="v2-scale-box">
+            <div style="font-size:0.84rem;font-weight:700;color:var(--text);margin-bottom:10px;">
+              📏 Porównywarka Skali Gatunków (kliknij gatunek):
+            </div>
+            <div class="v2-pill-row">
+              <button type="button" class="v2-mini-btn active" data-v2-scale="nana">Brookesia nana (2.2 cm)</button>
+              <button type="button" class="v2-mini-btn" data-v2-scale="common">Kameleon pospolity (30 cm)</button>
+              <button type="button" class="v2-mini-btn" data-v2-scale="panther">Kameleon lamparci (48 cm)</button>
+              <button type="button" class="v2-mini-btn" data-v2-scale="parsonii">Calumma parsonii (68 cm)</button>
+            </div>
+            <div class="v2-scale-stage" id="v2ScaleVisualRow"></div>
+            <div id="v2ScaleReadout" style="margin-top:10px;font-family:var(--font-mono);font-size:0.78rem;color:var(--v2-accent-text);">
+              Brookesia nana: Najmniejszy znany gad na świecie — dorosły samiec mieści się na czubku ludzkiego palca (22 mm).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SEKCJA 2: 4-MODUŁOWE LABORATORIUM ZMYSŁÓW V2
+         ============================================================ -->
+    <section class="section" id="laboratorium" style="background: rgba(10, 15, 24, 0.55);">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline v2-overline">Bio-Lab V2 • 4 Interaktywne Symulatory Canvas</span>
+          <h2>Wejdź w Cztery Niezwykłe Zmysły Kameleona</h2>
+          <p>Przełączaj moduły laboratorium poniżej — każdy eksperyment odblokowuje kolejny punkt postępu V2.</p>
+        </div>
+
+        <!-- 4 Lab Switcher Tabs -->
+        <div class="v2-lab-tabs" role="tablist" aria-label="Symulatory zmysłów kameleona">
+          <button type="button" class="v2-lab-tab active done" data-v2-lab="vision">
+            <span class="v2-lab-tab-icon">👀</span>
+            <span class="v2-lab-tab-meta">
+              <span class="v2-lab-tab-title">Optyka 360° & UV-A</span>
+              <span class="v2-lab-tab-sub">Dwa niezależne kanały oka</span>
+            </span>
+            <span class="v2-lab-check">✓</span>
+          </button>
+
+          <button type="button" class="v2-lab-tab" data-v2-lab="nanocrystal">
+            <span class="v2-lab-tab-icon">💎</span>
+            <span class="v2-lab-tab-meta">
+              <span class="v2-lab-tab-title">Nanokryształy Skóry</span>
+              <span class="v2-lab-tab-sub">Mikroskop siatki guaniny</span>
+            </span>
+            <span class="v2-lab-check">✓</span>
+          </button>
+
+          <button type="button" class="v2-lab-tab" data-v2-lab="tongue">
+            <span class="v2-lab-tab-icon">🎯</span>
+            <span class="v2-lab-tab-meta">
+              <span class="v2-lab-tab-title">Katapulta 260 G</span>
+              <span class="v2-lab-tab-sub">Fizyka kolagenu i śluzu</span>
+            </span>
+            <span class="v2-lab-check">✓</span>
+          </button>
+
+          <button type="button" class="v2-lab-tab" data-v2-lab="vibration">
+            <span class="v2-lab-tab-icon">🍃</span>
+            <span class="v2-lab-tab-meta">
+              <span class="v2-lab-tab-title">Wibracje & Chód Liścia</span>
+              <span class="v2-lab-tab-sub">Słuch kostny bez błony bębenkowej</span>
+            </span>
+            <span class="v2-lab-check">✓</span>
+          </button>
+        </div>
+
+        <!-- LAB PANE 1: VISION 360° & UV-A -->
+        <div class="v2-card v2-lab-pane active" id="v2LabPane-vision">
+          <div class="v2-lab-split">
+            <div>
+              <div class="v2-canvas-frame">
+                <canvas id="v2VisionCanvas" width="760" height="430"></canvas>
+              </div>
+              <div id="v2VisionStatusBox" style="margin-top:12px;font-size:0.88rem;color:#CBD5E1;line-height:1.5;">
+                Tryb skanowania 360°: Lewe oko pilnuje tyłów przed wężem lub jastrzębiem, podczas gdy prawe osobno wypatruje owada w liściach. Kliknij cel na ekranie lub przełącz na Namierzanie dwuoczne!
+              </div>
+            </div>
+
+            <div class="v2-controls-stack">
+              <div class="v2-ctrl-box">
+                <div class="v2-ctrl-title"><span>1. Tryb pracy obu oczu wieżyczkowych</span></div>
+                <div class="v2-pill-row">
+                  <button type="button" class="v2-mini-btn active" data-v2-eye-mode="dual">🔄 Skan niezależny 360°</button>
+                  <button type="button" class="v2-mini-btn" data-v2-eye-mode="lock">🎯 Namierzanie dwuoczne (Lock-On)</button>
+                </div>
+              </div>
+
+              <div class="v2-ctrl-box">
+                <div class="v2-ctrl-title"><span>2. Widmo spektralne (Czopki + UV-A)</span></div>
+                <div class="v2-pill-row">
+                  <button type="button" class="v2-mini-btn" data-v2-spectrum="human">👁️ Człowiek (400–700 nm)</button>
+                  <button type="button" class="v2-mini-btn active" data-v2-spectrum="chameleon">🦎 Kameleon (+UV-A 350 nm)</button>
+                  <button type="button" class="v2-mini-btn" data-v2-spectrum="uv">🔦 Fluorescencja kości UV</button>
+                </div>
+              </div>
+
+              <div class="v2-ctrl-box">
+                <div class="v2-ctrl-title">
+                  <span>3. Kierunek Oka Lewego (Tył / Góra)</span>
+                  <span class="v2-ctrl-val" id="v2LeftEyeVal">-125°</span>
+                </div>
+                <input type="range" class="v2-slider" id="v2LeftEyeSlider" min="-180" max="180" value="-125">
+
+                <div class="v2-ctrl-title" style="margin-top:12px;">
+                  <span>4. Kierunek Oka Prawego (Przód / Dół)</span>
+                  <span class="v2-ctrl-val" id="v2RightEyeVal">+42°</span>
+                </div>
+                <input type="range" class="v2-slider" id="v2RightEyeSlider" min="-180" max="180" value="42">
+              </div>
+
+              <div class="v2-telemetry-grid">
+                <div class="v2-metric-tile">
+                  <span class="m-lbl">Akomodacja ujemnej soczewki</span>
+                  <span class="m-val" id="v2VisionDistMetric">Niezależna</span>
+                </div>
+                <div class="v2-metric-tile">
+                  <span class="m-lbl">Pokrycie pola widzenia</span>
+                  <span class="m-val" id="v2VisionFovMetric">352° / 360°</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB PANE 2: PHOTONIC NANOCRYSTALS -->
+        <div class="v2-card v2-lab-pane" id="v2LabPane-nanocrystal">
+          <div class="v2-lab-split">
+            <div>
+              <div class="v2-canvas-frame">
+                <canvas id="v2NanoCanvas" width="760" height="430"></canvas>
+              </div>
+              <div id="v2NanoExplainText" style="margin-top:12px;font-size:0.88rem;color:#CBD5E1;line-height:1.5;">
+                W spoczynku kryształy guaniny w górnych S-irydoforach leżą gęsto obok siebie (ok. 154 nm) — odbijają światło niebieskie, które po przejściu przez żółty filtr ksantoforów daje głęboką leśną zieleń.
+              </div>
+            </div>
+
+            <div class="v2-controls-stack">
+              <div class="v2-ctrl-box">
+                <div class="v2-ctrl-title">
+                  <span>1. Rozstaw kryształów guaniny (Nastrój)</span>
+                  <span class="v2-ctrl-val" id="v2NanoSpacingVal">154 nm</span>
+                </div>
+                <input type="range" class="v2-slider" id="v2NanoSpacingSlider" min="130" max="210" value="154">
+              </div>
+
+              <div class="v2-ctrl-box">
+                <div class="v2-ctrl-title">
+                  <span>2. Temperatura otoczenia (Melanina & D-irydofory)</span>
+                  <span class="v2-ctrl-val" id="v2NanoTempVal">26 °C</span>
+                </div>
+                <input type="range" class="v2-slider" id="v2NanoTempSlider" min="15" max="38" value="26">
+              </div>
+
+              <div class="v2-ctrl-box">
+                <div class="v2-ctrl-title"><span>3. Sceneria koron drzew & Test mitu</span></div>
+                <div class="v2-pill-row" style="margin-bottom:10px;">
+                  <button type="button" class="v2-mini-btn active" data-v2-nano-bg="leaves">🌿 Liście</button>
+                  <button type="button" class="v2-mini-btn" data-v2-nano-bg="bark">🪵 Kora</button>
+                  <button type="button" class="v2-mini-btn" data-v2-nano-bg="sun">☀️ Upał</button>
+                  <button type="button" class="v2-mini-btn" data-v2-nano-bg="night">🌙 Noc</button>
+                </div>
+                <button type="button" class="v2-btn v2-btn-secondary" id="v2NanoCheckerBtn" style="width:100%;">
+                  🧪 Test mitu: Postaw kameleona na szachownicy
+                </button>
+              </div>
+
+              <div class="v2-ctrl-box" style="display:flex;align-items:center;gap:14px;">
+                <div id="v2NanoSkinSwatch" style="width:52px;height:52px;border-radius:14px;border:2px solid rgba(255,255,255,0.22);background:#10B981;flex-shrink:0;transition:background 0.25s ease;"></div>
+                <div class="v2-telemetry-grid" style="flex:1;">
+                  <div class="v2-metric-tile">
+                    <span class="m-lbl">Odbita fala Bragga</span>
+                    <span class="m-val" id="v2NanoWavelengthVal">~485 nm</span>
+                  </div>
+                  <div class="v2-metric-tile">
+                    <span class="m-lbl">Odbicie ciepła NIR</span>
+                    <span class="m-val" id="v2NanoAbsorbVal">62%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB PANE 3: BALLISTIC TONGUE PHYSICS -->
+        <div class="v2-card v2-lab-pane" id="v2LabPane-tongue">
+          <div class="v2-lab-split">
+            <div>
+              <div class="v2-canvas-frame">
+                <canvas id="v2TongueCanvas" width="760" height="430"></canvas>
+              </div>
+              <div id="v2TonguePhaseText" style="margin-top:12px;font-size:0.88rem;color:#CBD5E1;line-height:1.5;">
+                Gotowy do wystrzału: wybierz gatunek, dystans i tempo zwolnionego filmu, aby obejrzeć 4 fazy katapulty kolagenowej na kości gnykowej.
+              </div>
+            </div>
+
+            <div class="v2-controls-stack">
+              <div class="v2-ctrl-box">
+                <div class="v2-ctrl-title"><span>1. Gatunek (Im mniejszy, tym większe G!)</span></div>
+                <div class="v2-pill-row">
+                  <button type="button" class="v2-mini-btn" data-v2-tongue-species="brookesia">Brookesia (260 G)</button>
+                  <button type="button" class="v2-mini-btn active" data-v2-tongue-species="panther">Lamparci (41 G)</button>
+                  <button type="button" class="v2-mini-btn" data-v2-tongue-species="veiled">Jemeński (50 G)</button>
+                </div>
+              </div>
+
+              <div class="v2-ctrl-box">
+                <div class="v2-ctrl-title">
+                  <span>2. Dystans do ofiary (% długości ciała)</span>
+                  <span class="v2-ctrl-val" id="v2TongueDistVal">135%</span>
+                </div>
+                <input type="range" class="v2-slider" id="v2TongueDistSlider" min="50" max="190" value="135">
+
+                <div class="v2-ctrl-title" style="margin-top:12px;">
+                  <span>3. Temperatura otoczenia (Niezależność kolagenu)</span>
+                  <span class="v2-ctrl-val" id="v2TongueTempVal">24 °C</span>
+                </div>
+                <input type="range" class="v2-slider" id="v2TongueTempSlider" min="16" max="32" value="24">
+              </div>
+
+              <div class="v2-ctrl-box">
+                <div class="v2-ctrl-title"><span>4. Prędkość kamery (Slow-Motion)</span></div>
+                <div class="v2-pill-row" style="margin-bottom:12px;">
+                  <button type="button" class="v2-mini-btn" data-v2-tongue-speed="1">1× Real-Time</button>
+                  <button type="button" class="v2-mini-btn active" data-v2-tongue-speed="0.2">0.2× Slow-Mo</button>
+                  <button type="button" class="v2-mini-btn" data-v2-tongue-speed="0.06">0.06× Mikroskop</button>
+                </div>
+                <button type="button" class="v2-btn v2-btn-primary" id="v2FireTongueLabBtn" style="width:100%;">
+                  🎯 WYSTRZEL JĘZYK
+                </button>
+              </div>
+
+              <div class="v2-telemetry-grid">
+                <div class="v2-metric-tile">
+                  <span class="m-lbl">Przeciążenie szczytowe</span>
+                  <span class="m-val" id="v2TongueGVal">41 G</span>
+                </div>
+                <div class="v2-metric-tile">
+                  <span class="m-lbl">Czas dolotu do celu</span>
+                  <span class="m-val" id="v2TongueTimeVal">24 ms</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB PANE 4: BRANCH VIBRATIONS & LEAF-WALK -->
+        <div class="v2-card v2-lab-pane" id="v2LabPane-vibration">
+          <div class="v2-lab-split">
+            <div>
+              <div class="v2-canvas-frame">
+                <canvas id="v2VibCanvas" width="760" height="430"></canvas>
+              </div>
+              <div id="v2VibExplain" style="margin-top:12px;font-size:0.88rem;color:#CBD5E1;line-height:1.5;">
+                Kameleony nie mają zewnętrznych otworów usznych ani błony bębenkowej — mimo to znakomicie wyczuwają drgania gałęzi i niskie dźwięki w zakresie 200–600 Hz poprzez kości szczęki, kończyn i płuca.
+              </div>
+            </div>
+
+            <div class="v2-controls-stack">
+              <div class="v2-ctrl-box">
+                <div class="v2-ctrl-title">
+                  <span>1. Częstotliwość fali i drgań gałęzi</span>
+                  <span class="v2-ctrl-val" id="v2VibFreqVal">320 Hz</span>
+                </div>
+                <input type="range" class="v2-slider" id="v2VibFreqSlider" min="50" max="4000" value="320">
+              </div>
+
+              <div class="v2-ctrl-box">
+                <div class="v2-ctrl-title"><span>2. Eksperymenty akustyczne i kamuflaż ruchu</span></div>
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <button type="button" class="v2-btn v2-btn-secondary" id="v2PlayVibToneBtn">
+                    🔊 Odtwórz częstotliwość wibracji
+                  </button>
+                  <button type="button" class="v2-btn v2-btn-secondary" id="v2LeafWalkToggleBtn">
+                    🍃 Włącz symulację „chodu liścia” (Leaf-Walk)
+                  </button>
+                </div>
+              </div>
+
+              <div class="v2-telemetry-grid">
+                <div class="v2-metric-tile">
+                  <span class="m-lbl">Czułość kameleona</span>
+                  <span class="m-val" id="v2VibChameleonSens">96% (Optimum)</span>
+                </div>
+                <div class="v2-metric-tile">
+                  <span class="m-lbl">Słuch człowieka</span>
+                  <span class="m-val" id="v2VibHumanSens">88% (Szerokopasmowy)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SEKCJA 3: ANATOMIA 3-WARSTWOWA (MORFOLOGIA / RENTGEN / UV 365 nm)
+         ============================================================ -->
+    <section class="section" id="anatomia">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline v2-overline">Biologia Strukturalna • 3 Warstwy Skanowania</span>
+          <h2>Inspektor Anatomii: Rentgen i Fluorescencja UV</h2>
+          <p>Przełączaj warstwy wizualne i kliknij dowolny z 7 punktów anatomicznych, aby zajrzeć w głąb konstrukcji kameleona.</p>
+        </div>
+
+        <div class="v2-anatomy-grid">
+          <div class="v2-anatomy-stage" id="v2AnatomyStage" data-layer="morph">
+            <div class="v2-layer-bar">
+              <button type="button" class="v2-mini-btn active" data-v2-layer="morph">🌿 Morfologia</button>
+              <button type="button" class="v2-mini-btn" data-v2-layer="xray">🦴 Skan Rentgen (X-Ray)</button>
+              <button type="button" class="v2-mini-btn" data-v2-layer="uv">✨ Fluorescencja UV (365 nm)</button>
+            </div>
+
+            <div class="v2-anatomy-svg-box">
+              <svg id="v2AnatomySvg" viewBox="0 0 600 360" role="img" aria-label="Interaktywny schemat anatomii kameleona z warstwą rentgenowską i UV">
+                <defs>
+                  <filter id="v2UvBlur" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                    <feMerge>
+                      <feMergeNode in="blur"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                  <clipPath id="v2AnatBodyClip">
+                    <path d="M162,188 C164,130 222,98 302,104 C356,108 394,132 404,162 C394,202 336,218 264,214 C210,211 174,202 162,188 Z"/>
+                  </clipPath>
+                </defs>
+
+                <!-- Textured Branch -->
+                <path d="M35,280 Q240,252 555,235" fill="none" stroke="#3F2D21" stroke-width="20" stroke-linecap="round"/>
+                <path d="M38,273 Q240,245 552,228" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-linecap="round"/>
+
+                <!-- Layer 1: Detailed Morphology -->
+                <g class="v2-morph-skin" style="transition: opacity 0.45s ease;">
+                  <!-- Far limbs -->
+                  <path d="M214,196 L224,238 L210,255" fill="none" stroke="#064E3B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+                  <path d="M356,188 L368,228 L356,248" fill="none" stroke="#064E3B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+                  <!-- Curled Prehensile Tail -->
+                  <path d="M168,186 C116,196 80,234 94,274 C108,308 152,304 160,274 C166,250 144,236 126,244 C112,250 112,268 126,272" fill="none" stroke="#047857" stroke-width="19" stroke-linecap="round"/>
+                  <path d="M168,186 C116,196 80,234 94,274 C108,308 152,304 160,274 C166,250 144,236 126,244" fill="none" stroke="#10B981" stroke-width="12" stroke-linecap="round"/>
+                  <!-- Main Arched Body -->
+                  <path d="M162,188 C164,130 222,98 302,104 C356,108 394,132 404,162 C394,202 336,218 264,214 C210,211 174,202 162,188 Z" fill="#10B981" stroke="#34D399" stroke-width="1.6"/>
+                  <g clip-path="url(#v2AnatBodyClip)">
+                    <path d="M210,100 C226,140 226,182 212,218 L234,218 C248,182 248,140 232,100 Z" fill="#22D3EE" opacity="0.45"/>
+                    <path d="M268,98 C284,138 284,182 270,218 L294,218 C308,182 308,138 292,98 Z" fill="#22D3EE" opacity="0.5"/>
+                    <path d="M328,104 C344,142 344,180 330,216 L354,216 C366,180 366,142 350,104 Z" fill="#22D3EE" opacity="0.45"/>
+                    <path d="M166,166 Q282,148 398,164" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="4" stroke-dasharray="14 8"/>
+                  </g>
+                  <!-- Dorsal Crest -->
+                  <path d="M174,160 L182,145 L192,150 L202,130 L214,136 L226,115 L238,122 L252,104 L266,110 L280,99 L295,107 L310,100 L324,108 L338,103 L354,114 L368,110 L382,124 C342,108 266,103 196,136 Z" fill="#A3E635" opacity="0.88"/>
+                  <!-- Near Limbs with Pincers -->
+                  <path d="M342,190 Q356,216 332,246 L338,258" fill="none" stroke="#059669" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M323,262 Q336,249 351,260" fill="none" stroke="#A3E635" stroke-width="4.5" stroke-linecap="round"/>
+                  <path d="M196,194 Q178,220 182,250 L196,262" fill="none" stroke="#059669" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M180,265 Q194,252 208,263" fill="none" stroke="#A3E635" stroke-width="4.5" stroke-linecap="round"/>
+                  <!-- Sculpted Head & Casque -->
+                  <path d="M372,126 C384,90 410,74 432,84 C444,104 468,124 484,142 C486,160 468,176 442,181 C414,186 386,178 372,154 Z" fill="#10B981" stroke="#34D399" stroke-width="1.6"/>
+                  <path d="M402,90 C412,75 424,74 434,88 C442,100 455,112 465,122 L438,118 Z" fill="#A3E635" opacity="0.85"/>
+                  <circle cx="424" cy="133" r="19" fill="#065F46" stroke="#6EE7B7" stroke-width="1.5"/>
+                  <circle cx="424" cy="133" r="8" fill="#F59E0B"/>
+                  <circle cx="424" cy="133" r="3.4" fill="#060A0F"/>
+                </g>
+
+                <!-- Layer 2: Detailed X-Ray Skeleton & Air-Sac Lungs -->
+                <g class="v2-xray-bones">
+                  <!-- Spinal Column + Tail Vertebrae -->
+                  <path d="M124,270 C112,262 115,246 130,242 C148,238 164,254 156,276 C146,302 106,304 94,272 C82,238 116,198 168,184 C204,142 274,114 388,136"
+                        fill="none" stroke="#E2E8F0" stroke-width="4" stroke-dasharray="6 4" stroke-linecap="round"/>
+                  <!-- Thoracic Rib Cage + Air-Sac Lungs -->
+                  <ellipse cx="278" cy="166" rx="68" ry="34" fill="rgba(56,189,248,0.18)" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 3"/>
+                  <ellipse cx="252" cy="172" rx="44" ry="18" fill="rgba(110,231,183,0.14)" stroke="#6EE7B7" stroke-width="1.2"/>
+                  <path d="M226,128 Q216,158 228,192 M248,120 Q238,158 248,196 M270,117 Q260,158 270,198 M292,119 Q282,158 292,196 M314,124 Q306,158 314,190 M334,130 Q328,156 334,184"
+                        fill="none" stroke="#CBD5E1" stroke-width="2.4" stroke-linecap="round"/>
+                  <!-- Skull, Casque Crest, Orbit & Jaw -->
+                  <path d="M384,144 L402,110 L417,84 L444,116 L478,144 L436,162 Z" fill="rgba(226,232,240,0.08)" stroke="#F8FAFC" stroke-width="2.8" stroke-linejoin="round"/>
+                  <path d="M402,162 L442,175 L476,156" fill="none" stroke="#F8FAFC" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="424" cy="133" r="14" fill="none" stroke="#93C5FD" stroke-width="2.4"/>
+                  <!-- Hyoid Catapult Horn & Coiled Collagen Tongue Sheath -->
+                  <line x1="404" y1="158" x2="472" y2="152" stroke="#FB7185" stroke-width="4.5" stroke-linecap="round"/>
+                  <line x1="472" y1="152" x2="546" y2="146" stroke="#FB7185" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
+                  <circle cx="465" cy="154" r="6" fill="none" stroke="#F43F5E" stroke-width="2"/>
+                  <!-- Limb Bones (2+3 / 3+2 Zygodactyl Pincers) -->
+                  <path d="M336,154 L344,205 L330,248 L320,262 M330,248 L347,260" fill="none" stroke="#E2E8F0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M196,172 L182,216 L182,250 L172,265 M182,250 L199,264" fill="none" stroke="#E2E8F0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+
+                <!-- Layer 3: UV-A Cranial Bone Biofluorescence (365 nm) -->
+                <g class="v2-uv-glows" filter="url(#v2UvBlur)">
+                  <circle cx="417" cy="88" r="8" fill="#22D3EE"/>
+                  <circle cx="405" cy="103" r="5.5" fill="#22D3EE"/>
+                  <circle cx="426" cy="98" r="6" fill="#22D3EE"/>
+                  <circle cx="436" cy="110" r="5.5" fill="#22D3EE"/>
+                  <circle cx="448" cy="120" r="4.8" fill="#22D3EE"/>
+                  <circle cx="460" cy="130" r="4.5" fill="#22D3EE"/>
+                  <circle cx="404" cy="124" r="4.2" fill="#38BDF8"/>
+                  <circle cx="440" cy="144" r="4.5" fill="#38BDF8"/>
+                  <circle cx="418" cy="155" r="4.2" fill="#38BDF8"/>
+                  <path d="M388,128 Q417,84 472,142" fill="none" stroke="#22D3EE" stroke-width="3.2" stroke-dasharray="2 7" stroke-linecap="round"/>
+                  <circle cx="424" cy="133" r="16" fill="none" stroke="#C084FC" stroke-width="2.5"/>
+                </g>
+              </svg>
+
+              <!-- 7 Clickable Numbered Hotspots -->
+              <button type="button" class="v2-hotspot-dot active" data-v2-hotspot="eyes" style="left:70.6%;top:37%;" aria-label="1. Oczy wieżyczkowe">1</button>
+              <button type="button" class="v2-hotspot-dot" data-v2-hotspot="casque" style="left:69.5%;top:24.5%;" aria-label="2. Kask kostny i UV">2</button>
+              <button type="button" class="v2-hotspot-dot" data-v2-hotspot="tongue" style="left:77.5%;top:43.5%;" aria-label="3. Katapulta językowa">3</button>
+              <button type="button" class="v2-hotspot-dot" data-v2-hotspot="skin" style="left:50%;top:36%;" aria-label="4. Skóra fotoniczna">4</button>
+              <button type="button" class="v2-hotspot-dot" data-v2-hotspot="lungs" style="left:46%;top:48%;" aria-label="5. Płuca z workami powietrznymi">5</button>
+              <button type="button" class="v2-hotspot-dot" data-v2-hotspot="feet" style="left:56%;top:71%;" aria-label="6. Stopy szczypcowe">6</button>
+              <button type="button" class="v2-hotspot-dot" data-v2-hotspot="tail" style="left:19%;top:74%;" aria-label="7. Ogon chwytny">7</button>
+            </div>
+
+            <!-- Accessible Quick Pill Mirrors -->
+            <div class="v2-hotspot-chips">
+              <button type="button" class="v2-mini-btn active" data-v2-hotspot="eyes">1. Oczy 360°</button>
+              <button type="button" class="v2-mini-btn" data-v2-hotspot="casque">2. Kask UV</button>
+              <button type="button" class="v2-mini-btn" data-v2-hotspot="tongue">3. Język</button>
+              <button type="button" class="v2-mini-btn" data-v2-hotspot="skin">4. Irydofory</button>
+              <button type="button" class="v2-mini-btn" data-v2-hotspot="lungs">5. Płuca</button>
+              <button type="button" class="v2-mini-btn" data-v2-hotspot="feet">6. Kleszcze</button>
+              <button type="button" class="v2-mini-btn" data-v2-hotspot="tail">7. Ogon</button>
+            </div>
+          </div>
+
+          <div class="v2-anatomy-detail">
+            <span class="overline v2-overline" id="v2AnatBadge" style="margin-bottom:10px;">Układ optyczny</span>
+            <h3 id="v2AnatTitle" style="font-size:1.45rem;margin-bottom:10px;">Oczy wieżyczkowe z soczewką ujemną</h3>
+            <p id="v2AnatDesc" style="font-size:0.95rem;line-height:1.68;color:#CBD5E1;">
+              Zrośnięte stożkowate powieki zostawiają jedynie milimetrowy otwór źrenicy. Każde oko ma osobny zestaw mięśni oraz ujemną (wklęsłą) soczewkę i wydatną rogówkę, tworząc miniaturowy teleobiektyw o powiększeniu większym o ok. 15% niż u innych jaszczurek tej samej wielkości.
+            </p>
+            <div class="v2-anatomy-metric">
+              <span style="font-size:0.75rem;text-transform:uppercase;color:var(--text-muted);font-weight:700;">Parametr ewolucyjny:</span>
+              <div id="v2AnatMetric" style="font-family:var(--font-mono);font-weight:700;color:var(--v2-accent-text);margin-top:4px;">
+                Zakres ruchu: 180° poziomo × 90° pionowo na każde oko • Pełna widoczność UV-A
+              </div>
+            </div>
+            <div class="v2-compare-box" id="v2AnatCompare">
+              <strong>Porównanie z człowiekiem:</strong> Nasze oczy są sprzężone w jednym kierunku i nie ocenią odległości samym jednym okiem tak dokładnie — kameleon mierzy dystans nawet jednym okiem przez szybką zmianę ostrości soczewki.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SEKCJA 4: BEZPIECZEŃSTWO, ETYKA & SYMULATOR DECYZJI
+         ============================================================ -->
+    <section class="section" id="bezpieczenstwo" style="background: rgba(10, 15, 24, 0.55);">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline v2-overline">Dobrostan, CITES i Bezpieczny Kontakt</span>
+          <h2>Język Ciała, Natura i Etyka Opieki</h2>
+          <p>Kameleon nie gryzie bez powodu i nie jest jadowity, ale ma delikatną fizjologię wrażliwą na stres oraz rygorystyczne wymagania mikroklimatu.</p>
+        </div>
+
+        <div class="v2-safety-grid">
+          <div class="v2-safety-col">
+            <h3 style="color:var(--emerald-light);margin-bottom:6px;">✅ Złote zasady kontaktu i ochrony</h3>
+            <ul class="v2-safety-list">
+              <li><span>🌿</span><span><strong>W naturze — nie bierz na ręce:</strong> Kameleony pospolite w południowej Europie (Hiszpania, Grecja, Portugalia) oraz gatunki na Madagaskarze są objęte ochroną (CITES). Przenoszenie ich na krzak lub z drogi rób na patyku, wyłącznie gdy grozi im przejechanie.</span></li>
+              <li><span>💧</span><span><strong>Woda z kropel, nie z miski:</strong> Wiele kameleonów nie rozpoznaje stojącej wody. Piją spijając krople rosy z liści i własnego hełmu kostnego po zraszaniu lub przez zakraplacz.</span></li>
+              <li><span>🧼</span><span><strong>Higiena (Salmonella):</strong> Gady bezobjawowo noszą bakterie z rodzaju <em>Salmonella</em> na skórze i w kale. Po każdym kontakcie lub pracach w terrarium dokładnie umyj ręce wodą z mydłem (szczególnie przed jedzeniem i przy małych dzieciach).</span></li>
+              <li><span>☀️</span><span><strong>Lampa UVB to życie:</strong> Bez codziennego promieniowania UVB (ok. 5–6%) kameleon nie syntetyzuje witaminy D3 i zapada na bolesną metaboliczną chorobę kości (MBD).</span></li>
+            </ul>
+          </div>
+
+          <div class="v2-safety-col">
+            <h3 style="color:#FDA4AF;margin-bottom:6px;">❌ Czego bezwzględnie unikać</h3>
+            <ul class="v2-safety-list">
+              <li><span>🚫</span><span><strong>Sygnały silnego stresu:</strong> Gdy kameleon nadyma ciało, ciemnieje, otwiera pysk i głośno syczy — jest na granicy szoku. Odłóż go na wysoką gałąź i wycofaj dłoń.</span></li>
+              <li><span>🫷</span><span><strong>Nigdy nie ciągnij za ogon ani za żebra:</strong> Złamanie delikatnych żeber podczas odrywania kleszczowych stóp od gałęzi to częsty uraz. Zawsze podłóż dłoń lub patyk z przodu, by sam wszedł.</span></li>
+              <li><span>🐾</span><span><strong>Brak izolacji od psów, kotów i lustra:</strong> Kontakt z innym kameleonem w tym samym terrarium (zwłaszcza samców) lub z własnym odbiciem w szybie prowadzi do chronicznego stresu lub krwawych walk.</span></li>
+              <li><span>💊</span><span><strong>Szkło zamiast siatki:</strong> Całkowicie szklane akwarium bez górnej i bocznej wentylacji powoduje przegrzanie i groźne infekcje dróg oddechowych.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 4-Scenario Decision Simulator -->
+        <div class="v2-decision-lab">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+            <div>
+              <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--v2-accent-text);font-weight:700;">SYMULATOR DECYZJI BIOLOGICZNYCH V2</span>
+              <h3 style="margin-top:2px;">Sprawdź, czy odczytasz sygnały kameleona</h3>
+            </div>
+            <span id="v2SafetyProgress" style="font-family:var(--font-mono);font-size:0.82rem;padding:6px 12px;border-radius:999px;background:rgba(16,185,129,0.15);color:#6EE7B7;font-weight:700;">
+              Opanowane scenariusze: 0 / 4
+            </span>
+          </div>
+
+          <div class="v2-scenario-tabs">
+            <button type="button" class="v2-scenario-tab active" data-v2-scenario="0">1. Szlak na Krecie</button>
+            <button type="button" class="v2-scenario-tab" data-v2-scenario="1">2. Syczenie i czerń</button>
+            <button type="button" class="v2-scenario-tab" data-v2-scenario="2">3. Stojąca miska wody</button>
+            <button type="button" class="v2-scenario-tab" data-v2-scenario="3">4. Dziecko i higiena</button>
+          </div>
+
+          <h4 id="v2ScenarioTitle" style="font-size:1.12rem;margin-bottom:8px;">Spotykasz dzikiego kameleona na asfaltowej ścieżce</h4>
+          <p id="v2ScenarioBody" style="font-size:0.94rem;color:#CBD5E1;line-height:1.6;">
+            Podczas wakacji w Grecji zauważasz kameleona pospolitego powoli przechodzącego przez wąską drogę rowerową w pełnym słońcu. Co robisz?
+          </p>
+
+          <div class="v2-decision-options" id="v2ScenarioOptions"></div>
+          <div class="v2-decision-feedback" id="v2ScenarioFeedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SEKCJA 5: 6 KART 3D OBALAJĄCYCH MITY
+         ============================================================ -->
+    <section class="section" id="mity">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline v2-overline">Karty 3D Flip • Kliknij, aby obrócić</span>
+          <h2>6 Największych Mitów o Kameleonach</h2>
+          <p>Naciśnij dowolną kartę, aby odkryć, co naprawdę pokazują badania biofizyki i herpetologii.</p>
+        </div>
+
+        <div class="v2-myths-grid">
+          <div class="v2-myth-card" data-myth-id="0" tabindex="0" role="button" aria-pressed="false">
+            <div class="v2-myth-inner">
+              <div class="v2-myth-face v2-myth-front">
+                <span class="v2-myth-tag myth">❌ Popularny Mit</span>
+                <h3>„Kameleon zmienia kolor pod dowolne tło, nawet w kropki lub szachownicę!”</h3>
+                <span style="font-size:0.8rem;color:var(--text-muted);">👆 Kliknij kartę, aby poznać fakt</span>
+              </div>
+              <div class="v2-myth-face v2-myth-back">
+                <span class="v2-myth-tag fact">✅ Naukowy Fakt</span>
+                <p style="font-size:0.88rem;line-height:1.55;color:#E2E8F0;">
+                  Zmiana barwy wynika głównie ze <strong>stanu emocjonalnego, komunikacji godowej, agresji i termoregulacji</strong>. Każdy gatunek ma ograniczoną paletę genetyczną — żaden nie wyświetli wzoru kraciastej koszuli ani szachownicy.
+                </p>
+                <span style="font-size:0.75rem;color:var(--v2-accent-text);">🔬 Kliknij, by wrócić</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="v2-myth-card" data-myth-id="1" tabindex="0" role="button" aria-pressed="false">
+            <div class="v2-myth-inner">
+              <div class="v2-myth-face v2-myth-front">
+                <span class="v2-myth-tag myth">❌ Popularny Mit</span>
+                <h3>„Jak u innych jaszczurek — jeśli zgubi ogon, to wkrótce odrośnie.”</h3>
+                <span style="font-size:0.8rem;color:var(--text-muted);">👆 Kliknij kartę, aby poznać fakt</span>
+              </div>
+              <div class="v2-myth-face v2-myth-back">
+                <span class="v2-myth-tag fact">✅ Naukowy Fakt</span>
+                <p style="font-size:0.88rem;line-height:1.55;color:#E2E8F0;">
+                  W przeciwieństwie do gekonów czy jaszczurki zwinki, <strong>kameleony NIE potrafią zrzucić ani zregenerować ogona</strong>. Jest on bogato umięśnioną piątą kończyną chwytną — jego utrata jest trwała.
+                </p>
+                <span style="font-size:0.75rem;color:var(--v2-accent-text);">🔬 Kliknij, by wrócić</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="v2-myth-card" data-myth-id="2" tabindex="0" role="button" aria-pressed="false">
+            <div class="v2-myth-inner">
+              <div class="v2-myth-face v2-myth-front">
+                <span class="v2-myth-tag myth">❌ Popularny Mit</span>
+                <h3>„Ponieważ kameleon nie ma uszu, jest zupełnie głuchy na otoczenie.”</h3>
+                <span style="font-size:0.8rem;color:var(--text-muted);">👆 Kliknij kartę, aby poznać fakt</span>
+              </div>
+              <div class="v2-myth-face v2-myth-back">
+                <span class="v2-myth-tag fact">✅ Naukowy Fakt</span>
+                <p style="font-size:0.88rem;line-height:1.55;color:#E2E8F0;">
+                  Nie ma otworu usznego ani błony bębenkowej, lecz zachował ucho wewnętrzne i kość strzemiączkową. Doskonale odbiera <strong>wibracje podłoża i dźwięki 200–600 Hz</strong> przez żuchwę i płuca.
+                </p>
+                <span style="font-size:0.75rem;color:var(--v2-accent-text);">🔬 Kliknij, by wrócić</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="v2-myth-card" data-myth-id="3" tabindex="0" role="button" aria-pressed="false">
+            <div class="v2-myth-inner">
+              <div class="v2-myth-face v2-myth-front">
+                <span class="v2-myth-tag myth">❌ Popularny Mit</span>
+                <h3>„Kameleon to jedno z najwolniejszych zwierząt — nic nie robi szybko.”</h3>
+                <span style="font-size:0.8rem;color:var(--text-muted);">👆 Kliknij kartę, aby poznać fakt</span>
+              </div>
+              <div class="v2-myth-face v2-myth-back">
+                <span class="v2-myth-tag fact">✅ Naukowy Fakt</span>
+                <p style="font-size:0.88rem;line-height:1.55;color:#E2E8F0;">
+                  Chodzi wolno jak liść kołysany wiatrem, by nie wywoływać detekcji ruchu, ale katapulta językowa u małych gatunków osiąga <strong>260 G (0–100 km/h w ok. 10 ms)</strong> dzięki elastycznej energii pochwy kolagenowej!
+                </p>
+                <span style="font-size:0.75rem;color:var(--v2-accent-text);">🔬 Kliknij, by wrócić</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="v2-myth-card" data-myth-id="4" tabindex="0" role="button" aria-pressed="false">
+            <div class="v2-myth-inner">
+              <div class="v2-myth-face v2-myth-front">
+                <span class="v2-myth-tag myth">❌ Popularny Mit</span>
+                <h3>„W nocy kameleony stają się czarne, żeby zniknąć w ciemności.”</h3>
+                <span style="font-size:0.8rem;color:var(--text-muted);">👆 Kliknij kartę, aby poznać fakt</span>
+              </div>
+              <div class="v2-myth-face v2-myth-back">
+                <span class="v2-myth-tag fact">✅ Naukowy Fakt</span>
+                <p style="font-size:0.88rem;line-height:1.55;color:#E2E8F0;">
+                  Podczas snu mięśnie chromatoforów i siatki irydoforów rozluźniają się — śpiący kameleon robi się <strong>jaskrawo pastelowy, kremowy lub miętowy</strong>, co na gałązkach w świetle księżyca rozbija jego sylwetkę.
+                </p>
+                <span style="font-size:0.75rem;color:var(--v2-accent-text);">🔬 Kliknij, by wrócić</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="v2-myth-card" data-myth-id="5" tabindex="0" role="button" aria-pressed="false">
+            <div class="v2-myth-inner">
+              <div class="v2-myth-face v2-myth-front">
+                <span class="v2-myth-tag myth">❌ Zaskakująca Wiedza</span>
+                <h3>„Tylko głowonogi i meduzy potrafią świecić w świetle UV!”</h3>
+                <span style="font-size:0.8rem;color:var(--text-muted);">👆 Kliknij kartę, aby odkryć odkrycie z 2018 r.</span>
+              </div>
+              <div class="v2-myth-face v2-myth-back">
+                <span class="v2-myth-tag fact">✅ Biofluorescencja UV</span>
+                <p style="font-size:0.88rem;line-height:1.55;color:#E2E8F0;">
+                  W 2018 roku odkryto, że kostne guzki czaszki i kasku u wielu kameleonów (zwłaszcza <em>Calumma</em>) <strong>świecą w UV-A jasnoniebieskim blaskiem</strong> pod bardzo cienką przezierną skórą, służąc jako cichy sygnał dla pobratymców!
+                </p>
+                <span style="font-size:0.75rem;color:var(--v2-accent-text);">🔬 Kliknij, by wrócić</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SEKCJA 6: FLAGOWA ARENA GIER V2 (2 GRY!)
+         ============================================================ -->
+    <section class="section" id="gry" style="background: rgba(10, 15, 24, 0.65);">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline v2-overline">Arcade Lab V2 • 10 Poziomów + Tryb Nieskończony + Gra Refleksu</span>
+          <h2>Arena Gier: Canopy Strike & Nanokryształowy Refleks</h2>
+          <p>Celuj niezależnym okiem, przełączaj impuls UV dla ukrytych ciem i dopasowuj kamuflaż, gdy nadleci jastrząb!</p>
+        </div>
+
+        <div class="v2-arena-tabs">
+          <button type="button" class="v2-btn v2-btn-secondary active" data-v2-arena-tab="canopy">
+            🎯 Gra Główna: Canopy Strike (10 poziomów)
+          </button>
+          <button type="button" class="v2-btn v2-btn-secondary" data-v2-arena-tab="reflex">
+            ⚡ Bonus Mini-Gra: Nanokryształowy Refleks (45s)
+          </button>
+        </div>
+
+        <!-- GAME 1: CANOPY STRIKE -->
+        <div class="v2-arena-pane active" id="v2ArenaPane-canopy">
+          <div class="v2-arcade-shell">
+            <div class="v2-arcade-hud">
+              <div class="v2-hud-stat"><span>🌴 Poziom:</span><strong id="v2CanopyLevelLbl">1/10</strong></div>
+              <div class="v2-hud-stat"><span>🪰 Cel:</span><strong id="v2CanopyQuotaVal" style="color:var(--v2-accent-text);">0 / 5</strong></div>
+              <div class="v2-hud-stat"><span>⏱️ Czas:</span><strong id="v2CanopyTimerVal" style="color:#FBBF24;">40s</strong></div>
+              <div class="v2-hud-stat"><span>🏆 Wynik:</span><strong id="v2CanopyScoreVal">0</strong></div>
+              <div class="v2-hud-stat"><span>🔥 Combo:</span><strong id="v2CanopyComboVal" style="color:#FB923C;">×1</strong></div>
+              <div class="v2-hud-stat"><span>❤️ Życia:</span><strong id="v2CanopyLivesVal">❤️❤️❤️</strong></div>
+              <div class="v2-hud-stat"><span>🎨 Skóra:</span><strong id="v2CanopyCamoVal">🌿 Liście</strong></div>
+            </div>
+
+            <div class="v2-game-viewport">
+              <canvas id="v2CanopyCanvas" width="900" height="470"></canvas>
+
+              <div class="v2-game-overlay" id="v2CanopyOverlay">
+                <div id="v2CanopyOverIcon" style="font-size:3.2rem;margin-bottom:10px;">🦎🎯🪰</div>
+                <div id="v2CanopyStars" style="font-size:1.5rem;margin-bottom:6px;display:none;"></div>
+                <h3 id="v2CanopyOverTitle" style="font-size:1.6rem;margin-bottom:8px;">Canopy Strike: Łowca Koron Drzew</h3>
+                <p id="v2CanopyOverDesc" style="max-width:560px;font-size:0.95rem;color:#CBD5E1;margin-bottom:18px;line-height:1.55;">
+                  Najedź kursorem (lub dotknij na telefonie), aby strzelić językiem katapultowym! Używaj <strong>Impulsu UV (klawisz U)</strong>, by odkryć niewidoczne ćmy UV, unikaj żądlących os i dopasuj skórę do podłoża (1 / 2 / 3), kiedy ostrzeżenie zasygnalizuje jastrzębia lub węża!
+                </p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                  <button type="button" class="v2-btn v2-btn-primary" id="v2CanopyStartBtn">Rozpocznij Misję 1 🎯</button>
+                  <button type="button" class="v2-btn v2-btn-primary" id="v2CanopyNextBtn" style="display:none;">Następny poziom →</button>
+                  <button type="button" class="v2-btn v2-btn-secondary" id="v2CanopyRetryBtn" style="display:none;">Powtórz poziom ↺</button>
+                  <button type="button" class="v2-btn v2-btn-secondary" id="v2CanopyEndlessBtn">∞ Tryb Nieskończony</button>
+                  <button type="button" class="v2-btn v2-btn-secondary" id="v2CanopyResetBtn" style="display:none;">Od poziomu 1</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile & Keyboard Tactical Deck -->
+            <div class="v2-game-controls-bar">
+              <button type="button" class="v2-mini-btn active" data-v2-camo="leaves">🌿 [1] Liście</button>
+              <button type="button" class="v2-mini-btn" data-v2-camo="bark">🪵 [2] Kora</button>
+              <button type="button" class="v2-mini-btn" data-v2-camo="flowers">🌺 [3] Kwiaty</button>
+              <button type="button" class="v2-mini-btn" id="v2CanopyUvBtn" style="border-color:rgba(168,85,247,0.45);color:#D8B4FE;">💜 [U] Impuls UV</button>
+              <button type="button" class="v2-mini-btn" id="v2CanopyPauseBtn">⏸ [P] Pauza</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME 2: NANOCRYSTAL REFLEX -->
+        <div class="v2-arena-pane" id="v2ArenaPane-reflex">
+          <div class="v2-reflex-stage">
+            <div class="v2-arcade-hud" style="max-width:740px;margin:0 auto 18px;">
+              <div class="v2-hud-stat"><span>⏱️ Pozostało:</span><strong id="v2ReflexTimerVal" style="color:#FBBF24;">45s</strong></div>
+              <div class="v2-hud-stat"><span>⚡ Punkty:</span><strong id="v2ReflexScoreVal">0</strong></div>
+              <div class="v2-hud-stat"><span>🔥 Seria:</span><strong id="v2ReflexComboVal" style="color:#FB923C;">×1</strong></div>
+              <div class="v2-hud-stat"><span>👑 Rekord:</span><strong id="v2ReflexBestVal" style="color:var(--v2-accent-text);">0</strong></div>
+            </div>
+
+            <div class="v2-reflex-prompt-card">
+              <span id="v2ReflexScenarioBadge" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--v2-accent-text);font-weight:700;">GOTOWOŚĆ FOTONICZNA</span>
+              <h3 id="v2ReflexPromptTitle" style="font-size:1.45rem;margin:8px 0;">Naciśnij Start, aby przestrajać kryształy na czas!</h3>
+              <p id="v2ReflexPromptDesc" style="font-size:0.94rem;color:#CBD5E1;margin-bottom:10px;">
+                Przez 45 sekund reaguj na realne sytuacje biologiczne (chłód o świcie, intruz na gałęzi, zaloty UV, ukrycie w koronie drzew lub sen).
+              </p>
+              <div id="v2ReflexFeedback" style="min-height:24px;font-weight:700;font-size:0.92rem;color:#6EE7B7;"></div>
+              <div class="v2-reflex-timer-bar">
+                <div class="v2-reflex-timer-fill" id="v2ReflexBarFill"></div>
+              </div>
+            </div>
+
+            <div class="v2-reflex-choices">
+              <button type="button" class="v2-btn v2-btn-secondary" data-v2-reflex-choice="calm">🌿 Zieleń spokoju</button>
+              <button type="button" class="v2-btn v2-btn-secondary" data-v2-reflex-choice="thermo">☀️ Ciemny / Wygrzewanie</button>
+              <button type="button" class="v2-btn v2-btn-secondary" data-v2-reflex-choice="rival">🔥 Czerwień rywala</button>
+              <button type="button" class="v2-btn v2-btn-secondary" data-v2-reflex-choice="courtship">💎 Neon UV godowy</button>
+              <button type="button" class="v2-btn v2-btn-secondary" data-v2-reflex-choice="sleep">🌙 Pastel nocnego snu</button>
+            </div>
+
+            <div style="margin-top:18px;">
+              <button type="button" class="v2-btn v2-btn-primary" id="v2ReflexStartBtn">⚡ Startuj Wyzwanie 45s</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SEKCJA 7: ADAPTACYJNY QUIZ V2 & CERTYFIKAT ODKRYWCY
+         ============================================================ -->
+    <section class="section" id="quiz">
+      <div class="container">
+        <div class="section-header">
+          <span class="overline v2-overline">Sprawdzian Wiedzy V2 • 8 Pytań</span>
+          <h2>Quiz Mistrza Zmysłów Kameleona</h2>
+          <p>Sprawdź swoją wiedzę z optyki, nanokryształów guaniny, balistyki języka i bezpiecznej opieki.</p>
+        </div>
+
+        <div class="v2-card v2-quiz-card">
+          <div class="quiz-meter-bar" style="margin-bottom:20px;">
+            <div class="quiz-meter-progress" id="v2QuizMeter" style="background: linear-gradient(90deg, var(--v2-accent) 0%, var(--v2-accent-2) 100%); width: 0%;"></div>
+          </div>
+          <div id="v2QuizDynamicBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SEKCJA: NAWIGACJA PO GATUNKACH I PRZEJŚCIE DO KATALOGU
+         ============================================================ -->
+    <section class="section animal-navigation-hub">
+      <div class="container">
+        <div class="animal-navigation-card">
+          <span class="overline v2-overline">Nawigacja po świecie zmysłów</span>
+          <h3 style="font-size: 1.75rem; margin: 8px 0 12px;">Poznaj zmysły innych zwierząt</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 24px; line-height: 1.6; max-width: 620px; margin-left: auto; margin-right: auto;">
+            Odkryj percepcję kolejnego gatunku lub otwórz pełny, interaktywny katalog wszystkich 16 zwierząt:
+          </p>
+
+          <div class="animal-nav-stepper">
+            <a href="osmiornica.html" class="animal-nav-btn animal-nav-btn-prev" title="Poprzednie zwierzę: Ośmiornica zwyczajna">
+              <span>←</span>
+              <span>🐙 Ośmiornica</span>
+            </a>
+
+            <button class="animal-nav-btn animal-nav-btn-catalog animal-catalog-trigger" title="Otwórz pełny katalog ze wszystkimi 16 zwierzętami">
+              <span>🐾 Pełny katalog (16 zwierząt)</span>
+            </button>
+
+            <a href="pies.html" class="animal-nav-btn animal-nav-btn-next" title="Następne zwierzę: Pies domowy">
+              <span>🐕 Pies</span>
+              <span>→</span>
+            </a>
+          </div>
+
+          <div class="animal-quick-jump-wrap">
+            <div class="animal-quick-jump-title">
+              Szybki skok do dowolnego gatunku (16):
+            </div>
+            <div class="animal-quick-jump-bar">
+              <a href="pies.html" class="animal-quick-chip"><span>🐕</span> <span>Pies</span></a>
+              <a href="kot.html" class="animal-quick-chip"><span>🐈</span> <span>Kot</span></a>
+              <a href="dzik.html" class="animal-quick-chip"><span>🐗</span> <span>Dzik</span></a>
+              <a href="wilk.html" class="animal-quick-chip"><span>🐺</span> <span>Wilk</span></a>
+              <a href="nietoperz.html" class="animal-quick-chip"><span>🦇</span> <span>Nietoperz</span></a>
+              <a href="zmija.html" class="animal-quick-chip"><span>🐍</span> <span>Żmija</span></a>
+              <a href="sowa.html" class="animal-quick-chip"><span>🦉</span> <span>Sowa</span></a>
+              <a href="niedzwiedz.html" class="animal-quick-chip"><span>🐻</span> <span>Niedźwiedź</span></a>
+              <a href="pszczola.html" class="animal-quick-chip"><span>🐝</span> <span>Pszczoła</span></a>
+              <a href="lis.html" class="animal-quick-chip"><span>🦊</span> <span>Lis</span></a>
+              <a href="jez.html" class="animal-quick-chip"><span>🦔</span> <span>Jeż</span></a>
+              <a href="orzel.html" class="animal-quick-chip"><span>🦅</span> <span>Orzeł</span></a>
+              <a href="delfin.html" class="animal-quick-chip"><span>🐬</span> <span>Delfin</span></a>
+              <a href="rekin.html" class="animal-quick-chip"><span>🦈</span> <span>Rekin</span></a>
+              <a href="osmiornica.html" class="animal-quick-chip"><span>🐙</span> <span>Ośmiornica</span></a>
+              <a href="kameleon.html" class="animal-quick-chip active"><span>🦎</span> <span>Kameleon</span></a>
+            </div>
+          </div>
+
+          <div class="animal-home-return">
+            <a href="index.html#zwierzeta">
+              <span>🏠 Wróć do spisu na stronie głównej</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Author Profile Modal (Dorian Kalinowski) -->
+  <div class="modal-backdrop" id="authorModal">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="closeAuthorModal" aria-label="Zamknij okno">✕</button>
+      <img src="img/dorian-kalinowski.png" alt="Dorian Kalinowski" class="author-avatar-big">
+      <h3 class="author-modal-name">Dorian Kalinowski</h3>
+      <div class="author-modal-role">Twórca projektu i miłośnik zwierząt</div>
+      <p class="author-bio">
+        Cześć! Mam na imię Dorian. Od zawsze fascynowało mnie to, jak zwierzęta odbierają otaczający nas świat – zupełnie inaczej niż my, ludzie. Na mojej stronie możesz na własne oczy i uszy sprawdzić ich perspektywę oraz dowiedzieć się, kiedy i dlaczego dochodzi do niebezpiecznych spięć. Wierzę, że gdybyśmy naprawdę rozumieli, jak zwierzęta myślą, widzą i czują, byłoby między nami znacznie mniej strachu i niepotrzebnych konfrontacji.
+      </p>
+      <div style="text-align: center;">
+        <button class="btn btn-primary" id="confirmAuthorModal">Zamknij</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA Install Prompt Banner -->
+  <div class="pwa-install-banner" id="pwaBanner">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="font-size: 1.6rem;">📱</span>
+      <div>
+        <div style="font-size: 0.92rem; font-weight: 700;">Zainstaluj jako aplikację PWA</div>
+        <div style="font-size: 0.78rem; color: var(--text-muted);">Szybki dostęp i działanie offline bez przeglądarki</div>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="pwaInstallBtn" style="padding: 8px 18px; font-size: 0.85rem;">Instaluj</button>
+    <button class="modal-close-btn" id="pwaDismissBtn" style="position: static; width: 28px; height: 28px; font-size: 0.8rem;">✕</button>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <div class="mobile-bottom-bar" role="navigation" aria-label="Nawigacja mobilna">
+    <a href="index.html" class="bottom-bar-item">
+      <span class="bottom-bar-icon">🏠</span>
+      <span>Główna</span>
+    </a>
+    <button class="bottom-bar-item animal-catalog-trigger">
+      <span class="bottom-bar-icon">🐾</span>
+      <span>Katalog</span>
+    </button>
+    <a href="kameleon.html" class="bottom-bar-item active">
+      <span class="bottom-bar-icon">🦎</span>
+      <span>Kameleon</span>
+    </a>
+    <a href="#bezpieczenstwo" class="bottom-bar-item">
+      <span class="bottom-bar-icon">🛡️</span>
+      <span>Zasady</span>
+    </a>
+    <button class="bottom-bar-item" id="mobileAuthorTrigger">
+      <span class="bottom-bar-icon">👤</span>
+      <span>Autor</span>
+    </button>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-author">
+        Zaprojektowane i stworzone przez: <strong>Dorian Kalinowski</strong>
+      </p>
+      <p class="footer-rights">
+        © 2026 Świat zmysłami zwierząt V1.2 • Prototyp strony gatunku V2 Preview
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/translations.js"></script>
+  <script src="js/chameleon-i18n.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chameleon-v2.js"></script>
+</body>
+</html>

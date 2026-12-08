@@ -155,6 +155,16 @@ const ANIMAL_REGISTRY = [
     url: 'osmiornica.html',
     available: true,
     desc: '500 mln neuronów w ramionach, kamuflaż chromatoforów w 200 ms, 3 serca i 10 poziomów szczelin skalnych.'
+  },
+  {
+    id: 'kameleon',
+    name: 'Kameleon lamparci',
+    latin: 'Furcifer pardalis',
+    emoji: '🦎',
+    category: 'gady',
+    url: 'kameleon.html',
+    available: true,
+    desc: 'V2 Preview: Niezależne oczy 360° z UV-A, mikroskop nanokryształów guaniny, katapulta 260 G, rentgen UV i gra Canopy Strike.'
   }
 ];
 
@@ -174,6 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCategoryFilters();
   initScrollSpy();
   initGlobalAnimalCatalog();
+  initBgThemeEngine();
 });
 
 /* ============================================================
@@ -340,13 +351,18 @@ function initGlobalAnimalCatalog() {
     grid.innerHTML = filtered.map(a => {
       const displayName = isEn && window.t ? window.t(a.name) : a.name;
       const displayDesc = isEn && window.t ? window.t(a.desc) : a.desc;
-      const badgeText = a.available ? (isEn ? 'Available' : 'Dostępny') : (isEn ? 'Coming Soon' : 'Wkrótce');
-      const actionText = a.available 
-        ? (isEn ? 'Explore senses →' : 'Zobacz zmysły →')
-        : (isEn ? 'In development' : 'W opracowaniu');
+      const isV2 = a.id === 'kameleon';
+      const badgeText = isV2
+        ? (isEn ? '✨ V2 Preview' : '✨ V2 Preview')
+        : (a.available ? (isEn ? 'Available' : 'Dostępny') : (isEn ? 'Coming Soon' : 'Wkrótce'));
+      const actionText = isV2
+        ? (isEn ? 'Launch V2 Lab →' : 'Uruchom laboratorium V2 →')
+        : (a.available
+            ? (isEn ? 'Explore senses →' : 'Zobacz zmysły →')
+            : (isEn ? 'In development' : 'W opracowaniu'));
 
       return `
-      <${a.available ? `a href="${a.url}"` : 'div'} class="catalog-item-card ${a.available ? '' : 'locked'}">
+      <${a.available ? `a href="${a.url}"` : 'div'} class="catalog-item-card ${a.available ? '' : 'locked'}"${isV2 ? ' style="border-color: rgba(16, 185, 129, 0.45); background: linear-gradient(155deg, rgba(16, 185, 129, 0.1) 0%, rgba(19, 27, 39, 0.85) 65%);"' : ''}>
         <div>
           <div class="cic-top">
             <span class="cic-emoji">${a.emoji}</span>
@@ -358,7 +374,7 @@ function initGlobalAnimalCatalog() {
           <div class="cic-latin">${a.latin}</div>
           <div class="cic-desc">${displayDesc}</div>
         </div>
-        <span style="font-size: ${a.available ? '0.8rem' : '0.75rem'}; font-weight: ${a.available ? '700' : '400'}; color: ${a.available ? 'var(--amber)' : 'var(--text-dim)'}; margin-top: auto;">
+        <span style="font-size: ${a.available ? '0.8rem' : '0.75rem'}; font-weight: ${a.available ? '700' : '400'}; color: ${isV2 ? '#6EE7B7' : (a.available ? 'var(--amber)' : 'var(--text-dim)')}; margin-top: auto;">
           ${actionText}
         </span>
       </${a.available ? 'a' : 'div'}>
@@ -526,4 +542,101 @@ function initScrollSpy() {
       subnavPills[0].classList.add('active');
     }
   }, { passive: true });
+}
+
+/* ============================================================
+   7. FESTIVE / HOLIDAY THEME ENGINE (Klasyczny / Świąteczny)
+   ============================================================ */
+function initBgThemeEngine() {
+  const THEME_KEY = 'swiat_zmyslow_bg_theme';
+
+  // 1. Inject GPU Festive Scene once into body
+  if (!document.querySelector('.festive-scene')) {
+    const scene = document.createElement('div');
+    scene.className = 'festive-scene';
+    scene.setAttribute('aria-hidden', 'true');
+    scene.innerHTML = `
+      <div class="festive-lights">
+        <svg class="lights-wire" viewBox="0 0 1200 38" preserveAspectRatio="none">
+          <path d="M0,4 Q150,34 300,6 T600,6 T900,6 T1200,4" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+        </svg>
+        <div class="lights-bulbs">
+          <span class="bulb b-red"></span><span class="bulb b-gold"></span><span class="bulb b-mint"></span><span class="bulb b-blue"></span>
+          <span class="bulb b-gold"></span><span class="bulb b-red"></span><span class="bulb b-blue"></span><span class="bulb b-mint"></span>
+          <span class="bulb b-red"></span><span class="bulb b-gold"></span><span class="bulb b-mint"></span><span class="bulb b-blue"></span>
+        </div>
+      </div>
+      <div class="snowflakes">
+        <span class="sf s1">❄</span><span class="sf s2">❅</span><span class="sf s3">❄</span><span class="sf s4">•</span>
+        <span class="sf s5">❄</span><span class="sf s6">❆</span><span class="sf s7">•</span><span class="sf s8">❄</span>
+        <span class="sf s9">❅</span><span class="sf s10">•</span><span class="sf s11">❄</span><span class="sf s12">❆</span>
+        <span class="sf s13">•</span><span class="sf s14">❄</span><span class="sf s15">❅</span><span class="sf s16">•</span>
+      </div>
+      <svg class="festive-horizon" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,120 L0,84 Q180,48 390,82 T820,74 T1200,80 L1200,120 Z" fill="rgba(218,236,255,0.09)"/>
+        <path d="M0,120 L0,96 Q240,68 540,94 T1020,86 L1200,96 L1200,120 Z" fill="rgba(235,246,255,0.13)"/>
+        <g fill="rgba(16,66,58,0.48)">
+          <polygon points="75,92 92,48 109,92"/><polygon points="96,94 110,60 124,94"/>
+          <polygon points="1070,94 1088,46 1106,94"/><polygon points="1102,96 1118,58 1134,96"/>
+        </g>
+      </svg>
+    `;
+    document.body.prepend(scene);
+  }
+
+  // 2. Inject Theme Switcher into Nav Links before Language Switcher
+  const navLinks = document.getElementById('navLinks');
+  const langSwitch = document.getElementById('langSwitch');
+  let themeSwitch = document.getElementById('themeSwitch');
+
+  if (!themeSwitch && navLinks) {
+    themeSwitch = document.createElement('div');
+    themeSwitch.className = 'theme-switch';
+    themeSwitch.id = 'themeSwitch';
+    themeSwitch.setAttribute('role', 'group');
+    themeSwitch.setAttribute('aria-label', 'Wybór motywu tła');
+    themeSwitch.innerHTML = `
+      <button type="button" class="theme-btn active" data-theme="classic" aria-pressed="true" title="Tło klasyczne">
+        <span>✨</span>
+        <span class="theme-label">Klasyczny</span>
+      </button>
+      <button type="button" class="theme-btn" data-theme="festive" aria-pressed="false" title="Motyw świąteczny">
+        <span>🎄</span>
+        <span class="theme-label">Świąteczny</span>
+      </button>
+    `;
+    if (langSwitch && langSwitch.parentElement === navLinks) {
+      navLinks.insertBefore(themeSwitch, langSwitch);
+    } else {
+      navLinks.appendChild(themeSwitch);
+    }
+  }
+
+  function applyTheme(theme) {
+    const val = theme === 'festive' ? 'festive' : 'classic';
+    document.body.dataset.bgTheme = val;
+    try {
+      localStorage.setItem(THEME_KEY, val);
+    } catch (e) {}
+
+    if (themeSwitch) {
+      themeSwitch.querySelectorAll('.theme-btn').forEach(btn => {
+        const isActive = btn.dataset.theme === val;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+    }
+  }
+
+  themeSwitch?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.theme-btn');
+    if (!btn || !btn.dataset.theme) return;
+    applyTheme(btn.dataset.theme);
+  });
+
+  let savedTheme = 'classic';
+  try {
+    savedTheme = localStorage.getItem(THEME_KEY) || 'classic';
+  } catch (e) {}
+  applyTheme(savedTheme);
 }
